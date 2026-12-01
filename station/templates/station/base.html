@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FuelLedger{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'station/style.css' %}">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="{% url 'station:dashboard' %}">Fuel<span>Ledger</span></a>
+{% if user.is_authenticated %}
+<nav aria-label="Main navigation">
+<a href="{% url 'station:dashboard' %}">Dashboard</a>
+<a href="{% url 'station:inventory' %}">Inventory</a>
+<a href="{% url 'station:sales' %}">Sales</a>
+{% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Sign out</button></form>
+</nav>
+{% endif %}
+</div></header>
+<main class="wrap">
+{% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

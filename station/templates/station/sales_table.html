@@ -1,0 +1,10 @@
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Sale</th><th scope="col">Fuel</th><th scope="col">Litres</th><th scope="col">Rate (PKR/L)</th><th scope="col">Total (PKR)</th><th scope="col">Date and time</th></tr></thead>
+<tbody>
+{% for sale in sales %}
+<tr><td>#{{ sale.pk }}</td><td>{{ sale.fuel.name }}</td><td>{{ sale.litres|floatformat:"2g" }}</td><td>{{ sale.unit_price|floatformat:"2g" }}</td><td>{{ sale.total|floatformat:"2g" }}</td><td>{{ sale.created_at|date:"d M Y, H:i" }}</td></tr>
+{% empty %}
+<tr><td colspan="6">No sales recorded yet.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>

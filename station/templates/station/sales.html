@@ -1,0 +1,6 @@
+{% extends "station/base.html" %}
+{% block title %}Sales · FuelLedger{% endblock %}
+{% block content %}
+<div class="heading"><h1>Sales history</h1><a class="button" href="{% url 'station:record_sale' %}">Record sale</a></div>
+<section class="panel">{% include "station/sales_table.html" %}</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+[
+  {"model":"station.fuel","pk":1,"fields":{"name":"Petrol","price":"250.00","stock":"1200.00","reorder_level":"200.00"}},
+  {"model":"station.fuel","pk":2,"fields":{"name":"Diesel","price":"270.00","stock":"850.00","reorder_level":"150.00"}},
+  {"model":"station.fuel","pk":3,"fields":{"name":"High Octane","price":"300.00","stock":"80.00","reorder_level":"100.00"}}
+]

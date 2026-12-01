@@ -1,0 +1,15 @@
+{% extends "station/base.html" %}
+{% block title %}Dashboard · FuelLedger{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Station overview</h1><p class="muted">{% now "l, j F Y" %}</p></div>
+<a class="button" href="{% url 'station:record_sale' %}">Record sale</a></div>
+<div class="metrics">
+<section class="panel"><h2>Today's revenue</h2><strong>PKR {{ revenue|floatformat:"2g" }}</strong></section>
+<section class="panel"><h2>Today's sales</h2><strong>{{ sale_count }}</strong></section>
+<section class="panel"><h2>Low-stock fuels</h2><strong>{{ low_stock }}</strong></section>
+</div>
+<section class="panel">
+<div class="heading"><h2>Recent sales</h2><a href="{% url 'station:sales' %}">View all sales</a></div>
+{% include "station/sales_table.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "station/base.html" %}
+{% block title %}{{ title }} · FuelLedger{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+<h1>{{ title }}</h1>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<div class="actions"><button type="submit">Save</button><a href="{% url cancel_route %}">Cancel</a></div>
+</form>
+</section>
+{% endblock %}
